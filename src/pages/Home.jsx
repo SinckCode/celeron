@@ -1,6 +1,8 @@
 import React from 'react'
 import "./styles.scss";
 
+import { useNavigate } from "react-router-dom";
+
 function Home() {
 
   const crear = () => {
@@ -15,6 +17,13 @@ function Home() {
     alert("Eliminar registro");
   };
 
+  const navigate = useNavigate();
+
+  const handleLogin = (e) => {
+  e.preventDefault();
+  navigate("/");
+  };
+
   return (
     <div className="home">
         <h1>Welcome to the Home Page!</h1>
@@ -23,6 +32,8 @@ function Home() {
         <button onClick={crear}>Crear</button>
         <button onClick={actualizar}>Actualizar</button>
         <button onClick={eliminar}>Eliminar</button>
+
+        <button onClick={handleLogin}>Logout</button>
     </div>
   )
 }
